@@ -36,6 +36,7 @@ class UserOut(UserBase):
 
 
 class UserRoleUpdate(BaseModel):
+    full_name: Optional[str] = Field(default=None, min_length=2, max_length=120)
     role: Optional[RoleType] = None
     is_active: Optional[bool] = None
 

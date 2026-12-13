@@ -133,3 +133,28 @@ def test_full_elearning_workflow(client: TestClient):
         headers=s_headers,
     )
     assert rep.status_code == 201
+
+
+def test_admin_can_rename_user(client: TestClient):
+    from app.auth import create_access_token, hash_password
+    from app.models import User
+
+    # Create admin directly via override DB session
+    override_gen = app.dependency_overrides[get_db]()
+    db = next(override_gen)
+    admin = User(full_name="Admin", email="admin@test.edu", password_hash=hash_password("admin123"), role="admin")
+    db.add(admin)
+    db.commit()
+    db.refresh(admin)
+    a_headers = {"Authorization": f"Bearer {create_access_token(admin)}"}
+
+    student = _register(client, "Old Name", "rename@test.edu", "secret123", "student")
+    student_id = student["user"]["id"]
+
+    resp = client.patch(
+        f"/api/admin/users/{student_id}",
+        json={"full_name": "Updated Student Name"},
+        headers=a_headers,
+    )
+    assert resp.status_code == 200
+    assert resp.json()["full_name"] == "Updated Student Name"

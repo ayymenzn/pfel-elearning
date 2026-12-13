@@ -28,13 +28,15 @@ def update_user_role_or_status(
     admin_user: User = Depends(require_roles("admin")),
     db: Session = Depends(get_db),
 ):
-    """Update a user's role or active status."""
+    """Update a user's name, role, or active status."""
     user = db.query(User).filter(User.id == user_id).first()
     if not user:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
     if user.id == admin_user.id and payload.is_active is False:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Cannot deactivate your own admin account")
 
+    if payload.full_name is not None:
+        user.full_name = payload.full_name.strip()
     if payload.role is not None:
         user.role = payload.role
     if payload.is_active is not None:
