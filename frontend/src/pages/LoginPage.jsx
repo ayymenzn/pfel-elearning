@@ -2,12 +2,6 @@ import { useState } from 'react'
 import { BookOpen } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
-const DEMO_ACCOUNTS = [
-  { label: 'Student Demo', email: 'student@pfel.edu', pass: 'student123' },
-  { label: 'Teacher Demo', email: 'teacher@pfel.edu', pass: 'teacher123' },
-  { label: 'Admin Demo', email: 'admin@pfel.edu', pass: 'admin123' },
-]
-
 export default function LoginPage() {
   const { login, register } = useAuth()
   const [mode, setMode] = useState('login')
@@ -28,18 +22,6 @@ export default function LoginPage() {
       } else {
         await register(fullName, email, password, role)
       }
-    } catch (err) {
-      setError(err.message)
-    } finally {
-      setSubmitting(false)
-    }
-  }
-
-  async function quickLogin(demoEmail, demoPass) {
-    setError('')
-    setSubmitting(true)
-    try {
-      await login(demoEmail, demoPass)
     } catch (err) {
       setError(err.message)
     } finally {
@@ -149,25 +131,6 @@ export default function LoginPage() {
             {submitting ? 'Please wait...' : mode === 'login' ? 'Sign In' : 'Create Account'}
           </button>
         </form>
-
-        <div className="mt-6 border-t border-slate-200 pt-4">
-          <p className="mb-2.5 text-xs font-medium uppercase tracking-wider text-slate-400">
-            Quick Demo Access
-          </p>
-          <div className="grid grid-cols-3 gap-2">
-            {DEMO_ACCOUNTS.map((acc) => (
-              <button
-                key={acc.email}
-                type="button"
-                disabled={submitting}
-                onClick={() => quickLogin(acc.email, acc.pass)}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
-              >
-                {acc.label}
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   )
