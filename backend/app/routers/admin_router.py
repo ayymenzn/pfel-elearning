@@ -3,10 +3,10 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from backend.app.auth import require_roles
-from backend.app.database import get_db
-from backend.app.models import Course, Enrollment, Submission, User
-from backend.app.schemas import AdminStatsOut, UserOut, UserRoleUpdate
+from app.auth import require_roles
+from app.database import get_db
+from app.models import Course, Enrollment, Submission, User
+from app.schemas import AdminStatsOut, UserOut, UserRoleUpdate
 
 router = APIRouter(prefix="/api/admin", tags=["Administration"])
 

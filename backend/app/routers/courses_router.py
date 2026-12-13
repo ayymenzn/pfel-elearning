@@ -3,10 +3,10 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
-from backend.app.auth import get_current_user, get_optional_user, require_roles
-from backend.app.database import get_db
-from backend.app.models import Course, Enrollment, Lesson, LessonProgress, Module, User
-from backend.app.schemas import (
+from app.auth import get_current_user, get_optional_user, require_roles
+from app.database import get_db
+from app.models import Course, Enrollment, Lesson, LessonProgress, Module, User
+from app.schemas import (
     CourseCreate,
     CourseDetailOut,
     CourseSummaryOut,

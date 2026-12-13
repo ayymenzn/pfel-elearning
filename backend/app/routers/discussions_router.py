@@ -3,11 +3,11 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from backend.app.auth import get_current_user
-from backend.app.database import get_db
-from backend.app.models import DiscussionPost, Enrollment, User
-from backend.app.routers.courses_router import get_course_or_404
-from backend.app.schemas import DiscussionCreate, DiscussionPostOut, DiscussionReplyOut
+from app.auth import get_current_user
+from app.database import get_db
+from app.models import DiscussionPost, Enrollment, User
+from app.routers.courses_router import get_course_or_404
+from app.schemas import DiscussionCreate, DiscussionPostOut, DiscussionReplyOut
 
 router = APIRouter(prefix="/api/courses/{course_id}/discussions", tags=["Discussions"])
 

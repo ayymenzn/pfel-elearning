@@ -5,15 +5,15 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from backend.app.auth import get_current_user, require_roles
-from backend.app.database import get_db
-from backend.app.models import Enrollment, Lesson, LessonProgress, User
-from backend.app.routers.courses_router import (
+from app.auth import get_current_user, require_roles
+from app.database import get_db
+from app.models import Enrollment, Lesson, LessonProgress, User
+from app.routers.courses_router import (
     assert_course_owner,
     compute_course_progress,
     get_course_or_404,
 )
-from backend.app.schemas import LessonProgressUpdate, StudentProgressRow
+from app.schemas import LessonProgressUpdate, StudentProgressRow
 
 router = APIRouter(prefix="/api", tags=["Progress"])
 

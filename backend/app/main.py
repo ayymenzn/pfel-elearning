@@ -5,8 +5,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.app.database import Base, SessionLocal, engine
-from backend.app.routers import (
+from app.database import Base, SessionLocal, engine
+from app.routers import (
     admin_router,
     assignments_router,
     auth_router,
@@ -14,7 +14,7 @@ from backend.app.routers import (
     discussions_router,
     progress_router,
 )
-from backend.app.seed import seed_database
+from app.seed import seed_database
 
 
 @asynccontextmanager

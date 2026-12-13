@@ -1,3 +1,8 @@
-"""Vercel Python Serverless Function entrypoint."""
+"""Fallback Vercel Python Serverless Function entrypoint."""
 
-from backend.app.main import app  # noqa: F401
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
+
+from app.main import app  # noqa: E402, F401

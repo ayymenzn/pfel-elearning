@@ -2,8 +2,8 @@
 
 from sqlalchemy.orm import Session
 
-from backend.app.auth import hash_password
-from backend.app.models import (
+from app.auth import hash_password
+from app.models import (
     Assignment,
     Course,
     DiscussionPost,

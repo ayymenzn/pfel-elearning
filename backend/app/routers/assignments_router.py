@@ -5,11 +5,11 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from backend.app.auth import get_current_user, require_roles
-from backend.app.database import get_db
-from backend.app.models import Assignment, Enrollment, Submission, User
-from backend.app.routers.courses_router import assert_course_owner, get_course_or_404
-from backend.app.schemas import (
+from app.auth import get_current_user, require_roles
+from app.database import get_db
+from app.models import Assignment, Enrollment, Submission, User
+from app.routers.courses_router import assert_course_owner, get_course_or_404
+from app.schemas import (
     AssignmentCreate,
     AssignmentOut,
     SubmissionCreate,
